@@ -1,23 +1,71 @@
-<p align="center">
-  <a href="https://shittycodingagent.ai">
-    <img src="https://shittycodingagent.ai/logo.svg" alt="pi logo" width="128">
-  </a>
-</p>
-<p align="center">
-  <a href="https://discord.com/invite/3cU7Bz4UPx"><img alt="Discord" src="https://img.shields.io/badge/discord-community-5865F2?style=flat-square&logo=discord&logoColor=white" /></a>
-  <a href="https://github.com/badlogic/pi-mono/actions/workflows/ci.yml"><img alt="Build status" src="https://img.shields.io/github/actions/workflow/status/badlogic/pi-mono/ci.yml?style=flat-square&branch=main" /></a>
-</p>
-<p align="center">
-  <a href="https://pi.dev">pi.dev</a> domain graciously donated by
-  <br /><br />
-  <a href="https://exe.dev"><img src="packages/coding-agent/docs/images/exy.png" alt="Exy mascot" width="48" /><br />exe.dev</a>
-</p>
+# Reading Notes
+
+
+
+## TUI package
+
+- [ansi escape sequences](docs/terminal-ANSI-escape-sequence.md)
+- [how terminals work](https://how-terminals-work.vercel.app/)
+- [kitty protocol](https://sw.kovidgoyal.net/kitty/keyboard-protocol/)
+
+this package is very informative on how to build a TUI application from ground up. 
+
+- packages/tui/src/keys.ts # how user key are parsed and mapped
+- packages/tui/src/fuzzy.ts # fuzzy search algorithms
+- packages/tui/src/components/editor.ts # a text editor in the TUI, how to layout text
+- packages/tui/src/autocomplete.ts # how autocomplete is done, slash commands, `@<file_path>` etc
+- packages/tui/src/stdin-buffer.ts # how to buffer stdio input, and handle `paste mode`
+- packages/tui/src/tui.ts # TUI layout algorithms, IME cursor positioning by 
+
+
+- tui.ts vs terminal.ts
+    - `用户交互 → tui.ts（UI层） → terminal.ts（终端驱动层） → 操作系统终端`
+
+- TUI topics - see `tui.ts`
+    - raw mode
+    - hidden cursor (APC -Application Program Command) for IME support
+    - batch update
+
+
+### paste mode
+
+```
+
+// enable
+process.stdout.write("\x1b[?2004h");
+```
+
+### how key binding works
+
+```text
+user press <C-c> on keyboard 
+    --> terminal emulator -- [sends] --> special sequences 
+    --> TUI parse special sequences
+```
+
+
+
+
+
+
+
+
+
+## final thoughts
+
+### TUI package
+* the TUI part is too raw for my personal tastes, as this repo handles TUI directly. I would rather using `open-tui` to build everything up.
+
+
+## Futher Reading
+- [How to Build a Custom Agent Framework with PI: The Agent Stack Powering OpenClaw](https://gist.github.com/dabit3/e97dbfe71298b1df4d36542aceb5f158)
+- https://mariozechner.at/posts/2025-11-30-pi-coding-agent/
+
+
+--- 
 
 # Pi Monorepo
 
-> **Looking for the pi coding agent?** See **[packages/coding-agent](packages/coding-agent)** for installation and usage.
-
-Tools for building AI agents and managing LLM deployments.
 
 ## Packages
 
