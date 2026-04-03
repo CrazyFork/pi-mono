@@ -45,10 +45,35 @@ user press <C-c> on keyboard
 
 
 
+## Mom Package
 
+- this package demos how to write a custom agent.
+- a slack bot 
+- using docker (alphine linux image) as sandbox
 
+core file
+- packages/mom/src/agent.ts
+    - a customized agent
+    - memory / system prompt
 
+### files
 
+```
+.
+├── agent.ts                # ! a customized LLM agent for slack
+├── context.ts
+├── download.ts
+├── events.ts               # cron job are run, a file based using fs.watch
+├── log.ts
+├── main.ts
+├── sandbox.ts              # docker as sandbox to run shell
+├── slack.ts                # slack bot
+├── store.ts
+└── tools                   # llm tools
+    ├── attach.ts
+    └── write.ts
+
+```
 
 
 ## final thoughts
@@ -60,7 +85,6 @@ user press <C-c> on keyboard
 ## Futher Reading
 - [How to Build a Custom Agent Framework with PI: The Agent Stack Powering OpenClaw](https://gist.github.com/dabit3/e97dbfe71298b1df4d36542aceb5f158)
 - https://mariozechner.at/posts/2025-11-30-pi-coding-agent/
-
 
 --- 
 
